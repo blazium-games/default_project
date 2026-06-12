@@ -13,8 +13,29 @@ config_version=5
 config/name="default_project"
 config/features=PackedStringArray("4.3.2", "GL Compatibility")
 config/icon="res://icon.svg"
+run/main_scene="res://scenes/main.tscn"
+
+[display]
+
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
 
 [rendering]
 
 renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"
+
+[blazium/justamcp]
+
+override_editor_settings=true
+server_enabled=true
+server_port=9876
+
+[blazium/justamcp/tools]
+
+scene_tools=true
+project_tools=true
+script_tools=true
+autowork_tools=true
