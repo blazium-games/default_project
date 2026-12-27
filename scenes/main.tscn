@@ -1,0 +1,41 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/main.gd" id="1_main"]
+[ext_resource type="PackedScene" path="res://scenes/ui/main_menu.tscn" id="2_menu"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="3_hud"]
+
+[node name="Main" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_main")
+
+[node name="MainMenu" parent="." instance=ExtResource("2_menu")]
+layout_mode = 1
+
+[node name="Hud" parent="." instance=ExtResource("3_hud")]
+visible = false
+layout_mode = 1
+
+[node name="Back" type="Button" parent="Hud"]
+custom_minimum_size = Vector2(200, 48)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -100.0
+offset_top = -24.0
+offset_right = 100.0
+offset_bottom = 24.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Main Menu"
+
+[connection signal="start_pressed" from="MainMenu" to="." method="_start"]
+[connection signal="quit_pressed" from="MainMenu" to="." method="_quit"]
+[connection signal="pressed" from="Hud/Back" to="." method="_show_menu"]

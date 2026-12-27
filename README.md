@@ -13,3 +13,7 @@ Used as the starter project when creating new instances via the [game-creator](h
 Clone this repo (or copy the files) into your projects directory, then open `project.godot` in the Blazium editor.
 
 For headless multiuser server hosting, point the instance manager at this project path.
+
+Run the project to open the starter menu. **Start Game** shows the example HUD. **Main Menu** returns to the menu. Replace this preview in `scenes/main.tscn` as you add gameplay. The reusable menu still has a Settings button, hidden in the starter until a settings screen is connected.
+
+To check the menu and HUD after importing the project, run your editor executable with `--headless --path . --script res://tests/startup.gd`. The check prints `Starter menu and HUD passed` and exits with code 0 on success.
