@@ -24,6 +24,6 @@ func _clamp_to_visible_rect() -> void:
 	for label in [score_label, lives_label, timer_label]:
 		if label == null:
 			continue
-		var r := label.get_global_rect()
+		var r: Rect2 = label.get_global_rect()
 		if not rect.encloses(r):
 			label.position = label.position.clamp(Vector2.ZERO, rect.size - r.size)
